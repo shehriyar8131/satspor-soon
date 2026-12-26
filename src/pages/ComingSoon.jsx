@@ -1,6 +1,6 @@
 import { Container, Row, Col } from 'react-bootstrap';
 import Particles from '../components/Particles';
-import logo      from '../assets/logo.png';
+import logo      from '../assets/logo.jpeg';
 import '../styles/comingSoon.css';
 
 export default function ComingSoon() {
