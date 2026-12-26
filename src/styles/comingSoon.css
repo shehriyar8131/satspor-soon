@@ -1,0 +1,328 @@
+@import './variables.css';
+
+/* ── Page Wrapper ── */
+.cs-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Background Glow ── */
+.cs-page::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cs-page::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Content ── */
+.cs-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* ── Logo ── */
+.cs-logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(255, 193, 7, 0.4));
+  animation: logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 193, 7, 0.4)); }
+  50%       { filter: drop-shadow(0 0 40px rgba(255, 193, 7, 0.75)); }
+}
+
+/* ── Divider Line ── */
+.cs-divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--brand-yellow), transparent);
+  border: none;
+  border-radius: 2px;
+  opacity: 1;
+}
+
+/* ── Heading ── */
+.cs-heading {
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-white);
+  line-height: 1.1;
+}
+
+.cs-heading span {
+  color: var(--brand-yellow);
+}
+
+/* ── Subtext ── */
+.cs-subtext {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: var(--brand-text-muted);
+  letter-spacing: 0.04em;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* ── Domain Badge ── */
+.cs-domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 193, 7, 0.08);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  border-radius: 50px;
+  padding: 8px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--brand-yellow);
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(4px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.cs-domain:hover {
+  background: rgba(255, 193, 7, 0.14);
+  border-color: rgba(255, 193, 7, 0.6);
+}
+
+.cs-domain-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--brand-yellow);
+  border-radius: 50%;
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* ── Countdown ── */
+.cs-countdown-wrap {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 28px);
+  flex-wrap: wrap;
+}
+
+.cs-countdown-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 193, 7, 0.2);
+  border-radius: 14px;
+  padding: clamp(14px, 3vw, 22px) clamp(16px, 3.5vw, 28px);
+  min-width: clamp(68px, 15vw, 90px);
+  text-align: center;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.cs-countdown-box:hover {
+  border-color: rgba(255, 193, 7, 0.55);
+  transform: translateY(-3px);
+}
+
+.cs-countdown-num {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 800;
+  color: var(--brand-yellow);
+  line-height: 1;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-countdown-label {
+  font-size: clamp(0.6rem, 1.5vw, 0.72rem);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--brand-text-muted);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ── Notify Form ── */
+.cs-notify-form {
+  display: flex;
+  gap: 10px;
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.cs-notify-input {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 193, 7, 0.25);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: var(--brand-white);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.cs-notify-input::placeholder {
+  color: var(--brand-text-muted);
+}
+
+.cs-notify-input:focus {
+  border-color: var(--brand-yellow);
+  background: rgba(255, 193, 7, 0.07);
+}
+
+.cs-notify-btn {
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+.cs-notify-btn:hover {
+  background: var(--brand-yellow-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 193, 7, 0.35);
+}
+
+.cs-notify-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Success Toast ── */
+.cs-toast {
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.4);
+  border-radius: 10px;
+  padding: 10px 20px;
+  color: var(--brand-yellow);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Social Links ── */
+.cs-socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cs-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  padding: 9px 20px;
+  color: var(--brand-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  letter-spacing: 0.03em;
+}
+
+.cs-social-btn:hover {
+  color: var(--brand-yellow);
+  border-color: rgba(255, 193, 7, 0.4);
+  background: rgba(255, 193, 7, 0.06);
+}
+
+.cs-social-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* ── Footer ── */
+.cs-footer {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 0.04em;
+}
+
+/* ── Particle dots ── */
+.cs-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cs-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--brand-yellow);
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { opacity: 0;    transform: translateY(0) scale(1); }
+  10%  { opacity: 0.35; }
+  90%  { opacity: 0.15; }
+  100% { opacity: 0;    transform: translateY(-100vh) scale(0.4); }
+}
+
+/* ── Responsive tweaks ── */
+@media (max-width: 576px) {
+  .cs-notify-form {
+    flex-direction: column;
+  }
+  .cs-notify-input,
+  .cs-notify-btn {
+    width: 100%;
+  }
+  .cs-logo {
+    width: 110px;
+    height: 110px;
+  }
+}
